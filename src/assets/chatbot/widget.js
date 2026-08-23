@@ -50,6 +50,7 @@
       imgTooBig: 'La imagen es muy grande (máximo 5 MB).', imageLabel: '📷 (imagen)',
       talkAgent: 'Hablar con un agente', csatQ: '¿Te resultó útil?', csatYes: 'Sí, me ayudó',
       csatNo: 'No me ayudó', csatThanks: '¡Gracias por tu opinión!',
+      rateLimited: 'Has enviado muchos mensajes en esta conversación. Cierra y abre el chat para empezar de nuevo, o vuelve más tarde.',
       errConn: 'Hubo un problema de conexión. Intenta de nuevo.',
       errOrigin: 'Este chat no está autorizado en este dominio.',
       errGeneric: 'Lo siento, no pude responder. Intenta de nuevo.',
@@ -69,6 +70,7 @@
       imgTooBig: 'The image is too large (max 5 MB).', imageLabel: '📷 (image)',
       talkAgent: 'Talk to an agent', csatQ: 'Was this helpful?', csatYes: 'Yes, it helped',
       csatNo: "It didn't help", csatThanks: 'Thanks for your feedback!',
+      rateLimited: "You've sent a lot of messages in this conversation. Close and reopen the chat to start over, or come back later.",
       errConn: 'There was a connection problem. Please try again.',
       errOrigin: 'This chat is not authorized on this domain.',
       errGeneric: "Sorry, I couldn't reply. Please try again.",
@@ -306,7 +308,9 @@
       '}' +
       '@keyframes vxc-pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}' +
       '@keyframes vxc-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}' +
-      '@keyframes vxc-bounce{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}';
+      '@keyframes vxc-bounce{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}' +
+      // Accessibility: respect the user's "reduce motion" setting — no pop/rise/bounce animations.
+      '@media (prefers-reduced-motion: reduce){.vxc-launch,.vxc-panel,.vxc-b,.vxc-cal,.vxc-csat{animation:none !important;transition:none !important}.vxc-typing span{animation:none !important}}';
     // Reutiliza el mismo <style> (permite reaplicar los colores de marca al llegar la config).
     if (!$styleEl) { $styleEl = el('style'); document.head.appendChild($styleEl); }
     $styleEl.textContent = css;
@@ -319,6 +323,8 @@
     if ($launch) return;
     $launch = el('button', 'vxc-launch');
     $launch.setAttribute('aria-label', t('openChat'));
+    $launch.setAttribute('aria-haspopup', 'dialog');
+    $launch.setAttribute('aria-expanded', 'false');
     $launch.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
     $launch.onclick = toggle;
     document.body.appendChild($launch);
@@ -327,6 +333,11 @@
   function render() {
     // panel
     $panel = el('div', 'vxc-panel');
+    // Accessibility: the panel is a dialog; screen readers announce it by name.
+    $panel.setAttribute('role', 'dialog');
+    $panel.setAttribute('aria-label', (cfg && cfg.title) ? String(cfg.title) : 'Chat');
+    // Close the chat with Escape and return focus to the launcher.
+    $panel.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) { toggle(); if ($launch) $launch.focus(); } });
     var head = el('div', 'vxc-head');
     var initial = ((cfg.title || 'A').trim().charAt(0) || 'A').toUpperCase();
     var ava = cfg.logo ? '<img class="vxc-ava" src="' + esc(cfg.logo) + '" alt="">' : '<span class="vxc-ava">' + esc(initial) + '</span>';
@@ -345,6 +356,12 @@
     head.querySelector('.vxc-x').onclick = closeChat;    // cerrar: borra la conversación y empieza una nueva
 
     $body = el('div', 'vxc-body');
+    // Accessibility: new messages are announced to screen readers; the log is keyboard-scrollable.
+    $body.setAttribute('role', 'log');
+    $body.setAttribute('aria-live', 'polite');
+    $body.setAttribute('aria-relevant', 'additions');
+    $body.setAttribute('aria-atomic', 'false');
+    $body.setAttribute('tabindex', '0');
 
     var foot = el('div', 'vxc-foot');
     // Adjuntar imagen (solo visible en modo humano).
@@ -420,9 +437,11 @@
     }
   }
 
+  function setExpanded(v) { if ($launch) $launch.setAttribute('aria-expanded', v ? 'true' : 'false'); }
   function openChat() {
     open = true;
     if ($panel) $panel.classList.add('vxc-on');
+    setExpanded(true);
     var i = $panel && $panel.querySelector('.vxc-in'); if (i) i.focus();
   }
   function toggle() {
@@ -431,7 +450,9 @@
     if (!ready || !$panel) { pendingOpen = true; if (!loading) loadConfig(0); return; }
     open = !open;
     $panel.classList.toggle('vxc-on', open);
+    setExpanded(open);
     if (open) { var i = $panel.querySelector('.vxc-in'); if (i) i.focus(); }
+    else if ($launch) $launch.focus();   // returning focus to the launcher when minimizing
   }
 
   // Cerrar: analiza la sesión vieja (insight), la borra e inicia una conversación nueva.
@@ -446,6 +467,8 @@
       if ((cfg.quickReplies && cfg.quickReplies.length) || cfg.handoff) addQuickReplies(cfg.quickReplies);
     }
     open = false; $panel.classList.remove('vxc-on');
+    setExpanded(false);
+    if ($launch) $launch.focus();   // return focus to the launcher after closing
     closeCal();
   }
 
@@ -622,8 +645,21 @@
     } catch (e) { /* noop */ }
   }
 
+  // Anti-abuse (client side): stops rapid spam and runaway sessions before they hit the worker,
+  // to protect token usage. Complements the server-side per-plan/IP rate limit.
+  var lastSendTs = 0, userMsgSent = 0;
+  var MIN_SEND_GAP_MS = 700;   // ignore sends faster than this (double-clicks / bots)
+  var SESSION_MSG_CAP = 60;    // max customer messages per session (bots loop; humans rarely hit this)
+
   function ask(text) {
-    if (sending) return; sending = true;
+    if (sending) return;
+    var t0 = Date.now();
+    if (!handoff) {   // throttle/cap only the AI path (human handoff is already gated by the agent)
+      if (t0 - lastSendTs < MIN_SEND_GAP_MS) return;              // too fast: silently drop
+      if (userMsgSent >= SESSION_MSG_CAP) { addSystem(t('rateLimited')); return; }
+    }
+    lastSendTs = t0; userMsgSent++;
+    sending = true;
     sentEnd = false;                 // hay nueva actividad: permitir analizar el cierre posterior
     var closing = isClosing(text);   // ¿el cliente se está despidiendo/agradeciendo?
     if (csatTimer) { clearTimeout(csatTimer); csatTimer = null; }   // hay actividad: reinicia el reloj de la encuesta
