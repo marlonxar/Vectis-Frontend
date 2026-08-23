@@ -51,6 +51,7 @@
       talkAgent: 'Hablar con un agente', csatQ: '¿Te resultó útil?', csatYes: 'Sí, me ayudó',
       csatNo: 'No me ayudó', csatThanks: '¡Gracias por tu opinión!',
       rateLimited: 'Has enviado muchos mensajes en esta conversación. Cierra y abre el chat para empezar de nuevo, o vuelve más tarde.',
+      fbUp: 'Útil', fbDown: 'No útil', fbThanks: '¡Gracias!',
       errConn: 'Hubo un problema de conexión. Intenta de nuevo.',
       errOrigin: 'Este chat no está autorizado en este dominio.',
       errGeneric: 'Lo siento, no pude responder. Intenta de nuevo.',
@@ -71,6 +72,7 @@
       talkAgent: 'Talk to an agent', csatQ: 'Was this helpful?', csatYes: 'Yes, it helped',
       csatNo: "It didn't help", csatThanks: 'Thanks for your feedback!',
       rateLimited: "You've sent a lot of messages in this conversation. Close and reopen the chat to start over, or come back later.",
+      fbUp: 'Helpful', fbDown: 'Not helpful', fbThanks: 'Thanks!',
       errConn: 'There was a connection problem. Please try again.',
       errOrigin: 'This chat is not authorized on this domain.',
       errGeneric: "Sorry, I couldn't reply. Please try again.",
@@ -306,6 +308,12 @@
         '.vxc-foot{padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom))}' +
         '.vxc-img{max-height:52vh}' +
       '}' +
+      // Per-message feedback (👍/👎)
+      '.vxc-fb{display:flex;gap:4px;margin-top:6px;opacity:.55;transition:opacity .15s}' +
+      '.vxc-bot:hover .vxc-fb{opacity:1}' +
+      '.vxc-fb-b{border:none;background:transparent;cursor:pointer;font-size:14px;line-height:1;padding:2px 4px;border-radius:6px;transition:transform .12s,background .15s}' +
+      '.vxc-fb-b:hover{background:#f0f0f3;transform:translateY(-1px)}' +
+      '.vxc-fb-thanks{font-size:11px;color:#9a9a9a}' +
       '@keyframes vxc-pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}' +
       '@keyframes vxc-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}' +
       '@keyframes vxc-bounce{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}' +
@@ -566,7 +574,30 @@
 
   // Red de seguridad: nunca mostrar un marcador interno crudo ([[AGENDAR]], [[SINDATO]], etc.)
   function stripMarkers(t) { return String(t == null ? '' : t).replace(/\[\[\s*[A-Za-z_]+\s*\]\]/g, '').trim(); }
-  function addBot(text) { var b = el('div', 'vxc-b vxc-bot', mdToHtml(stripMarkers(text))); $body.appendChild(b); scroll(); }
+  function addBot(text, withFeedback) {
+    var b = el('div', 'vxc-b vxc-bot', mdToHtml(stripMarkers(text)));
+    $body.appendChild(b);
+    if (withFeedback) addFeedback(b, text);
+    scroll();
+  }
+  // Per-message 👍/👎 feedback: a quiet signal the owner can use to improve the bot.
+  function addFeedback(bubble, text) {
+    var fb = el('div', 'vxc-fb');
+    fb.innerHTML =
+      '<button class="vxc-fb-b" data-r="1" aria-label="' + esc(t('fbUp')) + '" title="' + esc(t('fbUp')) + '">👍</button>' +
+      '<button class="vxc-fb-b" data-r="0" aria-label="' + esc(t('fbDown')) + '" title="' + esc(t('fbDown')) + '">👎</button>';
+    var btns = fb.querySelectorAll('.vxc-fb-b');
+    for (var i = 0; i < btns.length; i++) {
+      (function (btn) {
+        btn.onclick = function () {
+          var r = btn.getAttribute('data-r') === '1' ? 1 : 0;
+          api({ action: 'msg_feedback', client_id: CLIENT_ID, session_id: sessionId(), rating: r, message: String(text).slice(0, 800) }).catch(function () { /* noop */ });
+          fb.innerHTML = '<span class="vxc-fb-thanks">' + esc(t('fbThanks')) + '</span>';
+        };
+      })(btns[i]);
+    }
+    bubble.appendChild(fb);
+  }
   function addUser(text) { var b = el('div', 'vxc-b vxc-user', esc(text)); $body.appendChild(b); scroll(); }
   function scroll() { $body.scrollTop = $body.scrollHeight; }
 
@@ -708,7 +739,7 @@
       // El bot decide conectar con una persona: quitamos el marcador y arrancamos el handoff nosotros.
       var wantAgent = cfg.handoff && !handoff && /\[\[\s*AGENTE\s*\]\]/i.test(reply);
       if (wantAgent) { reply = reply.replace(/\[\[\s*AGENTE\s*\]\]/ig, '').trim() || t('agentFallback'); }
-      addBot(reply);
+      addBot(reply, true);   // real answer → allow 👍/👎 feedback
       // Abre solo si hay Cal, no está ya abierto y no se abrió en los últimos 25s (evita reaperturas en cada mensaje).
       var calOpen = $cal && $cal.classList.contains('vxc-on');
       if (openBook && cfg._cal && !calOpen && (Date.now() - lastBookOpen > 25000)) { lastBookOpen = Date.now(); setTimeout(openCal, 500); }
