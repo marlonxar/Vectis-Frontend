@@ -1026,15 +1026,15 @@ export class ChatbotConfigureComponent implements OnInit {
       `y ofreces poner al cliente en contacto con una persona del equipo.`;
   }
 
-  addFaq(): void { this.faqs.set([...this.faqs(), { q: '', a: '' }]); }
+  addFaq(): void { const l = this.faqs(); if (l.length && (!l[l.length - 1].q.trim() || !l[l.length - 1].a.trim())) return; this.faqs.set([...l, { q: '', a: '' }]); }
   removeFaq(i: number): void { this.faqs.set(this.faqs().filter((_, x) => x !== i)); }
 
   setQuick(i: number, v: string): void { const a = [...this.quickReplies()]; a[i] = v; this.quickReplies.set(a); }
-  addQuick(): void { if (this.quickReplies().length < this.quickLimit()) this.quickReplies.set([...this.quickReplies(), '']); }
+  addQuick(): void { const l = this.quickReplies(); if (l.length && !l[l.length - 1].trim()) return; if (l.length < this.quickLimit()) this.quickReplies.set([...l, '']); }
   removeQuick(i: number): void { this.quickReplies.set(this.quickReplies().filter((_, x) => x !== i)); }
 
   setOrigin(i: number, v: string): void { const a = [...this.origins()]; a[i] = v; this.origins.set(a); }
-  addOrigin(): void { if (this.origins().length < this.originLimit()) this.origins.set([...this.origins(), '']); }
+  addOrigin(): void { const l = this.origins(); if (l.length && !l[l.length - 1].trim()) return; if (l.length < this.originLimit()) this.origins.set([...l, '']); }
   removeOrigin(i: number): void { if (this.origins().length > 1) this.origins.set(this.origins().filter((_, x) => x !== i)); }
 
   private gatherConfig(): ChatbotConfig {

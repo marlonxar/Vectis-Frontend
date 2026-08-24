@@ -772,10 +772,10 @@ export class ChatbotChannelsComponent {
   previewQuick(): string[] { return this.quickReplies().filter((q) => q.trim()); }
 
   setQuick(i: number, v: string): void { const a = [...this.quickReplies()]; a[i] = v; this.quickReplies.set(a); }
-  addQuick(): void { if (this.quickReplies().length < this.quickLimit()) this.quickReplies.set([...this.quickReplies(), '']); }
+  addQuick(): void { const l = this.quickReplies(); if (l.length && !l[l.length - 1].trim()) return; if (l.length < this.quickLimit()) this.quickReplies.set([...l, '']); }
   removeQuick(i: number): void { const a = this.quickReplies().filter((_, x) => x !== i); this.quickReplies.set(a.length ? a : ['']); }
   setOrigin(i: number, v: string): void { const a = [...this.origins()]; a[i] = v; this.origins.set(a); }
-  addOrigin(): void { if (this.origins().length < this.originLimit()) this.origins.set([...this.origins(), '']); }
+  addOrigin(): void { const l = this.origins(); if (l.length && !l[l.length - 1].trim()) return; if (l.length < this.originLimit()) this.origins.set([...l, '']); }
   removeOrigin(i: number): void { if (this.origins().length > 1) this.origins.set(this.origins().filter((_, x) => x !== i)); }
 
   async save(): Promise<void> {
