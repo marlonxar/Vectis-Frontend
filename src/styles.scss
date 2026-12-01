@@ -85,6 +85,12 @@ body::after {
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
 
 
+/* ===== Landing con barra CTA fija en móvil: subir el botón "arriba" y la burbuja del chat ===== */
+@media (max-width: 720px) {
+  body.has-sticky-cta .to-top { bottom: 92px; }
+  body.has-sticky-cta .vxc-launch { bottom: 88px !important; }
+}
+
 /* ===== Footer de versión del producto (barra fija) ===== */
 /* Reserva 40px al fondo de las pantallas del producto para que el footer fijo no tape contenido. */
 .app-screen { padding-bottom: 40px; }

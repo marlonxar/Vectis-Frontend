@@ -29,6 +29,8 @@ export const routes: Routes = [
   { path: 'discovery-assistant/:id', loadComponent: () => import('./features/discovery/discovery.component').then((m) => m.DiscoveryComponent) },
   { path: 'discovery-assistent/:id', loadComponent: () => import('./features/discovery/discovery.component').then((m) => m.DiscoveryComponent) },
   { path: 'asistente-de-descubrimiento/:id', loadComponent: () => import('./features/discovery/discovery.component').then((m) => m.DiscoveryComponent) },
+  // Door Desk landing — staged here until it replaces the home page.
+  { path: 'new', loadComponent: () => import('./features/landing/landing.component').then((m) => m.LandingComponent) },
   { path: '404', component: NotFoundComponent },
   { path: '**', component: NotFoundComponent },
 ];

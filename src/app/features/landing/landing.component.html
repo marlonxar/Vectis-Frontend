@@ -1,0 +1,268 @@
+<main id="main-content" class="lp">
+
+  <!-- Hero: copy left, 2 a.m. demo right -->
+  <section id="inicio" class="sec-dark lp-hero" aria-labelledby="lp-title">
+    <div class="container hero-grid">
+      <div appReveal>
+        <p class="eyebrow">{{ 'LANDING.HERO.EYEBROW' | translate }}</p>
+        <h1 id="lp-title" class="hero-h">{{ 'LANDING.HERO.TITLE_A' | translate }} <span class="gold">{{ 'LANDING.HERO.TITLE_B' | translate }}</span></h1>
+        <p class="hero-sub">
+          {{ 'LANDING.HERO.SUB_1' | translate }}<b class="gold">{{ 'LANDING.HERO.SUB_TIME' | translate }}</b>{{ 'LANDING.HERO.SUB_2' | translate }}<b class="gold">{{ 'LANDING.HERO.SUB_HIRE' | translate }}</b>{{ 'LANDING.HERO.SUB_3' | translate }}
+        </p>
+        <div class="hero-cta">
+          <button type="button" class="btn btn-light" (click)="go('contacto')">{{ 'LANDING.HERO.CTA' | translate }}</button>
+          <span>{{ 'LANDING.HERO.NOTE' | translate }}</span>
+        </div>
+        <p class="soft">{{ 'LANDING.HERO.SOFT' | translate }} <a href="#later" (click)="$event.preventDefault(); go('later')">{{ 'LANDING.HERO.SOFT_LINK' | translate }}</a></p>
+      </div>
+
+      <div class="demo" role="figure" [attr.aria-label]="'LANDING.DEMO.LABEL' | translate" appReveal [revealDelay]="120">
+        <p class="cap">{{ 'LANDING.DEMO.CAP_1' | translate }}</p>
+        <div class="phone">
+          <div class="bub t">{{ 'LANDING.DEMO.T1' | translate }}</div>
+          <div class="bub d">{{ 'LANDING.DEMO.D1' | translate }}</div>
+          <div class="bub t">{{ 'LANDING.DEMO.T2' | translate }}</div>
+        </div>
+        <p class="cap">{{ 'LANDING.DEMO.CAP_2' | translate }}</p>
+        <div class="wo">
+          <h2 class="wo-h">{{ 'LANDING.DEMO.WO' | translate }}</h2>
+          <dl>
+            <dt>{{ 'LANDING.DEMO.PRIORITY' | translate }}</dt><dd>{{ 'LANDING.DEMO.PRIORITY_V' | translate }}</dd>
+            <dt>{{ 'LANDING.DEMO.PLUMBER' | translate }}</dt><dd>{{ 'LANDING.DEMO.PLUMBER_V' | translate }}</dd>
+            <dt>{{ 'LANDING.DEMO.YOU' | translate }}</dt><dd class="gold">{{ 'LANDING.DEMO.YOU_V' | translate }}</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stat strip -->
+  <div class="sec-light stats">
+    <div class="container stats-grid">
+      @for (n of ['1', '2', '3', '4']; track n) {
+        <div class="stat"><b>{{ 'LANDING.STATS.S' + n + '_V' | translate }}</b><span>{{ 'LANDING.STATS.S' + n + '_L' | translate }}</span></div>
+      }
+    </div>
+  </div>
+
+  <!-- Pains -->
+  <section class="section sec-dark" aria-labelledby="pains-title">
+    <div class="container">
+      <div appReveal>
+        <p class="eyebrow">{{ 'LANDING.PAINS.EYEBROW' | translate }}</p>
+        <h2 id="pains-title" class="lp-h2">{{ 'LANDING.PAINS.TITLE' | translate }}</h2>
+      </div>
+      <div class="pains">
+        @for (k of pains; track k; let i = $index) {
+          <div class="pain" appReveal [revealDelay]="i * 80">
+            <p>{{ 'LANDING.PAINS.' + k + '.T' | translate }}</p>
+            <span>{{ 'LANDING.PAINS.' + k + '.S' | translate }}</span>
+          </div>
+        }
+      </div>
+      <p class="answer" appReveal>{{ 'LANDING.PAINS.ANSWER_A' | translate }} <span class="gold">{{ 'LANDING.PAINS.ANSWER_B' | translate }}</span></p>
+    </div>
+  </section>
+
+  <!-- What you get back -->
+  <section class="section sec-light" aria-labelledby="back-title">
+    <div class="container">
+      <div appReveal>
+        <p class="eyebrow on-light">{{ 'LANDING.BACK.EYEBROW' | translate }}</p>
+        <h2 id="back-title" class="lp-h2">{{ 'LANDING.BACK.TITLE' | translate }}</h2>
+      </div>
+      <div class="back">
+        <div class="bk" appReveal>
+          <span class="bk-k">{{ 'LANDING.BACK.TIME_K' | translate }}</span>
+          <p class="bk-big">{{ 'LANDING.BACK.TIME_BIG' | translate }}</p>
+          <ul class="checks">
+            <li>{{ 'LANDING.BACK.TIME_1' | translate }}</li>
+            <li>{{ 'LANDING.BACK.TIME_2' | translate }}</li>
+            <li>{{ 'LANDING.BACK.TIME_3' | translate }}</li>
+          </ul>
+        </div>
+        <div class="bk money" appReveal [revealDelay]="100">
+          <span class="bk-k">{{ 'LANDING.BACK.MONEY_K' | translate }}</span>
+          <p class="bk-big">{{ 'LANDING.BACK.MONEY_BIG' | translate }}</p>
+          <div class="cmp">
+            <div><span>{{ 'LANDING.BACK.CMP_COORD' | translate }}</span><b>~$44,400<em>{{ 'LANDING.BACK.PER_YR' | translate }}</em></b></div>
+            <div class="win"><span>{{ 'LANDING.BACK.CMP_DD' | translate }}</span><b>$30,000<em>{{ 'LANDING.BACK.PER_YR' | translate }}</em></b></div>
+          </div>
+          <ul class="checks">
+            <li>{{ 'LANDING.BACK.MONEY_1' | translate }}</li>
+            <li>{{ 'LANDING.BACK.MONEY_2' | translate }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What it does -->
+  <section id="what" class="section sec-light" aria-labelledby="jobs-title">
+    <div class="container">
+      <div appReveal>
+        <p class="eyebrow on-light">{{ 'LANDING.JOBS.EYEBROW' | translate }}</p>
+        <h2 id="jobs-title" class="lp-h2">{{ 'LANDING.JOBS.TITLE' | translate }}</h2>
+      </div>
+      <div class="jobs" appReveal>
+        @for (k of jobs; track k; let i = $index) {
+          <div class="job">
+            <i>0{{ i + 1 }}</i>
+            <h3>{{ 'LANDING.JOBS.' + k + '.T' | translate }}</h3>
+            <p>{{ 'LANDING.JOBS.' + k + '.P' | translate }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Not a template -->
+  <section class="section sec-dark" aria-labelledby="built-title">
+    <div class="container">
+      <div appReveal>
+        <p class="eyebrow">{{ 'LANDING.BUILT.EYEBROW' | translate }}</p>
+        <h2 id="built-title" class="lp-h2">{{ 'LANDING.BUILT.TITLE' | translate }}</h2>
+      </div>
+      <div class="built">
+        @for (k of built; track k; let i = $index) {
+          <div appReveal [revealDelay]="i * 80">
+            <h3>{{ 'LANDING.BUILT.' + k + '.T' | translate }}</h3>
+            <p>{{ 'LANDING.BUILT.' + k + '.P' | translate }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Offers -->
+  <section id="offers" class="section sec-warm" aria-labelledby="offers-title">
+    <div class="container">
+      <div appReveal>
+        <p class="eyebrow on-light">{{ 'LANDING.OFFERS.EYEBROW' | translate }}</p>
+        <h2 id="offers-title" class="lp-h2">{{ 'LANDING.OFFERS.TITLE' | translate }}</h2>
+      </div>
+      <div class="offers">
+        <article class="offer" appReveal>
+          <div>
+            <span class="o-tag">{{ 'LANDING.OFFERS.DD.TAG' | translate }}</span>
+            <h3 class="o-name">{{ 'LANDING.OFFERS.DD.NAME' | translate }}</h3>
+            <p class="o-for">{{ 'LANDING.OFFERS.DD.FOR_A' | translate }}<b>{{ 'LANDING.OFFERS.DD.FOR_B' | translate }}</b>{{ 'LANDING.OFFERS.DD.FOR_C' | translate }}</p>
+          </div>
+          <div class="o-big"><b>{{ 'LANDING.OFFERS.DD.PRICE' | translate }}</b><span>{{ 'LANDING.OFFERS.DD.PRICE_NOTE' | translate }}</span></div>
+          <div class="save">
+            <div><span>{{ 'LANDING.OFFERS.DD.SAVE_COORD' | translate }}</span><b class="dim">{{ 'LANDING.OFFERS.DD.SAVE_COORD_V' | translate }}</b></div>
+            <div><span>{{ 'LANDING.OFFERS.DD.SAVE_DD' | translate }}</span><b>{{ 'LANDING.OFFERS.DD.SAVE_DD_V' | translate }}</b></div>
+            <div class="keep"><span>{{ 'LANDING.OFFERS.DD.SAVE_KEEP' | translate }}</span><b>{{ 'LANDING.OFFERS.DD.SAVE_KEEP_V' | translate }}</b></div>
+          </div>
+          <ul class="stack">
+            @for (s of ddStack; track s) {
+              <li><span>{{ 'LANDING.OFFERS.DD.' + s | translate }}</span><em>{{ 'LANDING.OFFERS.INCLUDED' | translate }}</em></li>
+            }
+          </ul>
+          <button type="button" class="btn btn-gold o-btn" (click)="go('contacto')">{{ 'LANDING.OFFERS.DD.CTA' | translate }}</button>
+        </article>
+
+        <article class="offer custom" appReveal [revealDelay]="100">
+          <div>
+            <span class="o-tag">{{ 'LANDING.OFFERS.CUSTOM.TAG' | translate }}</span>
+            <h3 class="o-name">{{ 'LANDING.OFFERS.CUSTOM.NAME' | translate }}</h3>
+            <p class="o-for">{{ 'LANDING.OFFERS.CUSTOM.FOR_A' | translate }}<b>{{ 'LANDING.OFFERS.CUSTOM.FOR_B' | translate }}</b>{{ 'LANDING.OFFERS.CUSTOM.FOR_C' | translate }}</p>
+          </div>
+          <div class="o-big"><b>{{ 'LANDING.OFFERS.CUSTOM.BIG' | translate }}</b><span>{{ 'LANDING.OFFERS.CUSTOM.BIG_NOTE' | translate }}</span></div>
+          <div class="save one">
+            <div class="keep"><span>{{ 'LANDING.OFFERS.CUSTOM.GOAL_K' | translate }}</span><b>{{ 'LANDING.OFFERS.CUSTOM.GOAL_V' | translate }}</b></div>
+          </div>
+          <ul class="stack">
+            @for (s of customStack; track s) {
+              <li><span>{{ 'LANDING.OFFERS.CUSTOM.' + s | translate }}</span><em>{{ 'LANDING.OFFERS.INCLUDED' | translate }}</em></li>
+            }
+          </ul>
+          <button type="button" class="btn btn-grad o-btn" (click)="go('contacto')">{{ 'LANDING.OFFERS.CUSTOM.CTA' | translate }}</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section sec-dark" aria-labelledby="lp-faq-title">
+    <div class="container faq">
+      <div appReveal>
+        <p class="eyebrow">{{ 'LANDING.FAQ.EYEBROW' | translate }}</p>
+        <h2 id="lp-faq-title" class="lp-h2">{{ 'LANDING.FAQ.TITLE' | translate }}</h2>
+      </div>
+      <div appReveal [revealDelay]="100">
+        @for (k of faqs; track k; let first = $first) {
+          <details [attr.open]="first ? '' : null">
+            <summary>{{ 'LANDING.FAQ.' + k + '.Q' | translate }}</summary>
+            <p>{{ 'LANDING.FAQ.' + k + '.A' | translate }}</p>
+          </details>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking: Time-Leak Diagnostic (id kept as "contacto" for the navbar CTA) -->
+  <section id="contacto" class="section sec-light" aria-labelledby="book-title">
+    <div class="container book">
+      <div appReveal>
+        <p class="eyebrow on-light">{{ 'LANDING.BOOK.EYEBROW' | translate }}</p>
+        <h2 id="book-title" class="lp-h2">{{ 'LANDING.BOOK.TITLE' | translate }}</h2>
+        <p class="book-lead">{{ 'LANDING.BOOK.LEAD' | translate }}</p>
+      </div>
+      <app-diagnostic-form appReveal [revealDelay]="100"></app-diagnostic-form>
+    </div>
+  </section>
+
+  <!-- Not ready yet -->
+  <section id="later" class="section sec-dark" aria-labelledby="later-title">
+    <div class="container">
+      <div appReveal>
+        <p class="eyebrow">{{ 'LANDING.LATER.EYEBROW' | translate }}</p>
+        <h2 id="later-title" class="lp-h2">{{ 'LANDING.LATER.TITLE' | translate }}</h2>
+      </div>
+      <div class="later-grid">
+        <form class="lt" (ngSubmit)="subscribe()" novalidate appReveal>
+          <span class="lt-k">{{ 'LANDING.LATER.EMAIL_K' | translate }}</span>
+          <h3>{{ 'LANDING.LATER.EMAIL_T' | translate }}</h3>
+          <p>{{ 'LANDING.LATER.EMAIL_P' | translate }}</p>
+          @if (!subscribed()) {
+            <div class="em">
+              <label class="sr-only" for="lp-email">{{ 'LANDING.LATER.EMAIL_LABEL' | translate }}</label>
+              <input id="lp-email" name="lp-email" type="email" [(ngModel)]="email" autocomplete="email"
+                     [placeholder]="'LANDING.LATER.EMAIL_PH' | translate"
+                     [attr.aria-invalid]="invalid()" [attr.aria-describedby]="invalid() ? 'lp-email-err' : null" />
+              <button class="btn btn-gold" type="submit" [disabled]="sending()">{{ 'LANDING.LATER.JOIN' | translate }}</button>
+            </div>
+            <input type="text" name="hp_company" [(ngModel)]="hp" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            @if (invalid()) { <p id="lp-email-err" class="msg err" role="alert">{{ 'LANDING.LATER.INVALID' | translate }}</p> }
+            @if (subError()) { <p class="msg err" role="alert">{{ 'LANDING.LATER.ERR' | translate }}</p> }
+            <p class="fine-print">{{ 'LANDING.LATER.FINE_A' | translate }}<a [routerLink]="privacyPath()">{{ 'LANDING.LATER.FINE_LINK' | translate }}</a>{{ 'LANDING.LATER.FINE_B' | translate }}</p>
+          } @else {
+            <p class="msg ok" role="status">{{ 'LANDING.LATER.OK' | translate }}</p>
+          }
+        </form>
+        <div class="lt" appReveal [revealDelay]="100">
+          <span class="lt-k">{{ 'LANDING.LATER.NUM_K' | translate }}</span>
+          <h3>{{ 'LANDING.LATER.NUM_T' | translate }}</h3>
+          <p>{{ 'LANDING.LATER.NUM_P' | translate }}</p>
+          <button type="button" class="btn btn-light lt-btn" (click)="go('contacto')">{{ 'LANDING.LATER.NUM_CTA' | translate }}</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footnotes for *, †, ‡ -->
+  <aside class="sec-dark notes" [attr.aria-label]="'LANDING.NOTES.MADE' | translate">
+    <div class="container notes-inner">
+      <p>{{ 'LANDING.NOTES.N1' | translate }}</p>
+      <p>{{ 'LANDING.NOTES.N2_A' | translate }}<a [routerLink]="termsPath()">{{ 'LANDING.NOTES.N2_LINK' | translate }}</a>{{ 'LANDING.NOTES.N2_B' | translate }}</p>
+      <p>{{ 'LANDING.NOTES.N3' | translate }}</p>
+      <p class="made">{{ 'LANDING.NOTES.MADE' | translate }}</p>
+    </div>
+  </aside>
+
+  <!-- Mobile sticky CTA -->
+  <div class="sticky-cta">
+    <button type="button" class="btn btn-gold" (click)="go('contacto')">{{ 'LANDING.HERO.CTA' | translate }}</button>
+  </div>
+</main>

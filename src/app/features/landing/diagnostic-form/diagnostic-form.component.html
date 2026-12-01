@@ -1,0 +1,82 @@
+@if (booked()) {
+  <div class="done" role="status">
+    <span class="check" aria-hidden="true">✓</span>
+    <h3>{{ 'LANDING.BOOK.SUCCESS_T' | translate }}</h3>
+    <p>{{ 'LANDING.BOOK.SUCCESS_P' | translate: { date: bookedLabel() } }}</p>
+  </div>
+} @else if (step() === 1) {
+  <form class="form" (ngSubmit)="toTimes()" novalidate>
+    <div class="row">
+      <label for="d-name">{{ 'LANDING.BOOK.NAME' | translate }}
+        <input id="d-name" name="d-name" [(ngModel)]="form.name" autocomplete="name" required /></label>
+      <label for="d-phone">{{ 'LANDING.BOOK.PHONE' | translate }}
+        <input id="d-phone" name="d-phone" type="tel" [(ngModel)]="form.phone" autocomplete="tel" required /></label>
+    </div>
+    <label for="d-email">{{ 'LANDING.BOOK.EMAIL' | translate }}
+      <input id="d-email" name="d-email" type="email" [(ngModel)]="form.email" (ngModelChange)="dupEmail.set(false)"
+             [class.bad]="dupEmail()" [attr.aria-describedby]="dupEmail() ? 'd-email-dup' : null" autocomplete="email" required /></label>
+    @if (dupEmail()) { <p id="d-email-dup" class="err" role="alert">{{ 'LANDING.BOOK.EMAIL_DUP' | translate }}</p> }
+    <div class="row">
+      <label for="d-doors">{{ 'LANDING.BOOK.DOORS' | translate }}
+        <select id="d-doors" name="d-doors" [(ngModel)]="form.doors" required>
+          <option value="">{{ 'LANDING.BOOK.CHOOSE' | translate }}</option>
+          @for (o of doorOptions; track o.value) { <option [value]="o.value">{{ 'LANDING.BOOK.' + o.key | translate }}</option> }
+        </select></label>
+      <label for="d-state">{{ 'LANDING.BOOK.STATE' | translate }}
+        <select id="d-state" name="d-state" [(ngModel)]="form.state" required>
+          <option value="">{{ 'LANDING.BOOK.CHOOSE' | translate }}</option>
+          <option [value]="outsideUsa">{{ 'LANDING.BOOK.OUTSIDE_USA' | translate }}</option>
+          <optgroup [label]="'LANDING.BOOK.INSIDE_USA' | translate">
+            @for (s of states; track s) { <option [value]="s">{{ s }}</option> }
+          </optgroup>
+        </select></label>
+    </div>
+    <label class="consent" for="d-consent">
+      <input id="d-consent" name="d-consent" type="checkbox" [(ngModel)]="form.consent" />
+      <span>{{ 'LANDING.BOOK.CONSENT_A' | translate }}<a [routerLink]="privacyPath()" target="_blank" rel="noopener">{{ 'LANDING.BOOK.CONSENT_LINK' | translate }}</a>{{ 'LANDING.BOOK.CONSENT_B' | translate }}</span>
+    </label>
+    <input type="text" name="company_website" [(ngModel)]="hp" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    @if (invalid()) { <p class="err" role="alert">{{ 'LANDING.BOOK.INVALID' | translate }}</p> }
+    <button class="btn btn-gold" type="submit">{{ 'LANDING.BOOK.NEXT' | translate }}</button>
+  </form>
+} @else {
+  <div class="form">
+    <div class="cal">
+      <div class="cal-head">
+        <button type="button" (click)="prevMonth()" [disabled]="!canGoBack()" [attr.aria-label]="'LANDING.BOOK.PREV_MONTH' | translate">‹</button>
+        <span class="cal-month" aria-live="polite">{{ monthLabel() }}</span>
+        <button type="button" (click)="nextMonth()" [attr.aria-label]="'LANDING.BOOK.NEXT_MONTH' | translate">›</button>
+      </div>
+      <div class="cal-grid weekdays" aria-hidden="true">@for (w of weekDays(); track $index) { <span>{{ w }}</span> }</div>
+      <div class="cal-grid" [attr.aria-label]="'LANDING.BOOK.PICK_DAY' | translate" role="group" [attr.aria-busy]="loadingSlots()">
+        @for (c of calendar(); track $index) {
+          <button type="button" class="cal-day" [class.empty]="!c.date" [class.sel]="isSelected(c)"
+                  [disabled]="c.disabled" [attr.aria-pressed]="isSelected(c)" (click)="pickDate(c)">{{ c.date ? c.date.getDate() : '' }}</button>
+        }
+      </div>
+      @if (loadingSlots()) { <p class="hint">{{ 'LANDING.BOOK.LOADING' | translate }}</p> }
+      @else if (slotsFailed()) { <p class="err" role="alert">{{ 'LANDING.BOOK.SLOTS_ERROR' | translate }}</p> }
+      @else if (noTimes()) { <p class="hint">{{ 'LANDING.BOOK.NO_TIMES' | translate }}</p> }
+    </div>
+
+    @if (selectedDate()) {
+      <div>
+        <p class="slots-label">{{ 'LANDING.BOOK.PICK_TIME' | translate }}</p>
+        <div class="slot-grid">
+          @for (s of slots(); track s.iso) {
+            <button type="button" class="slot" [class.sel]="selectedSlot()?.iso === s.iso"
+                    [attr.aria-pressed]="selectedSlot()?.iso === s.iso" (click)="selectedSlot.set(s)">{{ s.label }}</button>
+          }
+        </div>
+      </div>
+    }
+    <p class="hint">{{ 'LANDING.BOOK.TZ' | translate }}</p>
+
+    @if (error()) { <p class="err" role="alert">{{ 'LANDING.BOOK.ERROR' | translate }}</p> }
+    <div class="nav">
+      <button type="button" class="btn btn-ghost" (click)="back()" [disabled]="sending()">← {{ 'LANDING.BOOK.BACK' | translate }}</button>
+      <button type="button" class="btn btn-gold" (click)="confirm()" [disabled]="!selectedSlot() || sending()">
+        {{ (sending() ? 'LANDING.BOOK.SENDING' : 'LANDING.BOOK.CONFIRM') | translate }}</button>
+    </div>
+  </div>
+}

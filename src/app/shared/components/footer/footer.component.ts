@@ -2,8 +2,9 @@ import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { ScrollService } from '../../../core/services/scroll.service';
+import { isLandingUrl } from '../navbar/navbar.component';
 
 const SITE_BASE = 'https://www.wearevectis.com';
 function onChatbotHost(): boolean { try { return /(^|\.)aichatbot\./i.test(location.hostname); } catch { return false; } }
@@ -31,13 +32,26 @@ export class FooterComponent {
   readonly subError = signal(false);
   readonly sending = signal(false);
 
-  readonly navLinks = [
+  private readonly router = inject(Router);
+
+  private readonly homeLinks = [
     { id: 'inicio', key: 'NAV.HOME' },
     { id: 'servicios', key: 'NAV.SERVICES' },
     { id: 'works', key: 'NAV.PORTFOLIO' },
     { id: 'nosotros', key: 'NAV.ABOUT' },
     { id: 'contacto', key: 'NAV.CONTACT' },
   ];
+
+  /** Door Desk landing (/new). When it replaces the home, make these the default. */
+  private readonly landingLinks = [
+    { id: 'inicio', key: 'NAV.HOME' },
+    { id: 'what', key: 'NAV.WHAT' },
+    { id: 'offers', key: 'NAV.OFFERS' },
+    { id: 'faq', key: 'NAV.FAQ' },
+    { id: 'contacto', key: 'NAV.CTA_LANDING' },
+  ];
+
+  get navLinks() { return isLandingUrl(this.router.url) ? this.landingLinks : this.homeLinks; }
 
   go(id: string): void {
     if (this.isChatbot) { window.location.href = SITE_BASE + (id === 'inicio' ? '/' : '/#' + id); return; }

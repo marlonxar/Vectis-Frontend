@@ -13,6 +13,8 @@ interface NavLink { id: string; key: string; }
 const SITE_BASE = 'https://www.wearevectis.com';
 /** True when the marketing navbar renders on the AI ChatBot subdomain. */
 function onChatbotHost(): boolean { try { return /(^|\.)aichatbot\./i.test(location.hostname); } catch { return false; } }
+/** The Door Desk landing page, staged at /new. */
+export function isLandingUrl(url: string): boolean { return /^\/new\/?(?:[?#].*)?$/i.test(url); }
 
 @Component({
   selector: 'app-navbar',
@@ -37,7 +39,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
   readonly forceSolid = signal(false);
   readonly isChatbot = onChatbotHost();
 
-  readonly links: NavLink[] = [
+  private readonly homeLinks: NavLink[] = [
     { id: 'inicio', key: 'NAV.HOME' },
     { id: 'servicios', key: 'NAV.SERVICES_PRODUCTS' },
     { id: 'works', key: 'NAV.PORTFOLIO' },
@@ -46,11 +48,24 @@ export class NavbarComponent implements OnInit, OnDestroy {
     { id: 'faq', key: 'NAV.FAQ' },
   ];
 
+  /** Door Desk landing (/new): its own sections. When it replaces the home, make these the default. */
+  private readonly landingLinks: NavLink[] = [
+    { id: 'inicio', key: 'NAV.HOME' },
+    { id: 'what', key: 'NAV.WHAT' },
+    { id: 'offers', key: 'NAV.OFFERS' },
+    { id: 'faq', key: 'NAV.FAQ' },
+  ];
+
+  readonly isLanding = signal(false);
+  get links(): NavLink[] { return this.isLanding() ? this.landingLinks : this.homeLinks; }
+
   ngOnInit(): void {
     this.updateSolid(this.router.url);
+    this.isLanding.set(isLandingUrl(this.router.url));
     this.router.events.subscribe((e) => {
       if (e instanceof NavigationEnd) {
         this.updateSolid(e.urlAfterRedirects);
+        this.isLanding.set(isLandingUrl(e.urlAfterRedirects));
         setTimeout(() => this.updateActive(), 120);
       }
     });
