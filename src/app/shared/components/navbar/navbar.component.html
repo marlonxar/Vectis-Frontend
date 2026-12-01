@@ -36,7 +36,7 @@
         <span aria-hidden="true">/</span>
         <button type="button" [class.on]="currentLang === 'en'" (click)="setLang('en')" [attr.aria-pressed]="currentLang === 'en'">EN</button>
       </div>
-      <button type="button" class="nav-cta cta-desktop" (click)="go('contacto')">{{ 'NAV.CTA' | translate }}</button>
+      <button type="button" class="nav-cta cta-desktop" (click)="go('contacto')">{{ (isLanding() ? 'NAV.CTA_LANDING' : 'NAV.CTA') | translate }}</button>
       <button type="button" class="hamburger" [class.open]="menuOpen()" (click)="toggleMenu()"
               [attr.aria-expanded]="menuOpen()"
               [attr.aria-label]="(menuOpen() ? 'A11Y.CLOSE_MENU' : 'A11Y.OPEN_MENU') | translate">
@@ -51,7 +51,13 @@
   <a *ngFor="let l of links; let i = index" [href]="'#' + l.id" (click)="$event.preventDefault(); go(l.id)">
     <em>0{{ i + 1 }}</em>{{ (isChatbot && l.id === 'inicio') ? 'Vectis' : (l.key | translate) }}
   </a>
-  <a href="https://www.aichatbot.wearevectis.com">
-    <em>0{{ links.length + 1 }}</em>{{ 'NAV.AICHATBOT' | translate }}
-  </a>
+  @if (isLanding()) {
+    <a href="#contacto" (click)="$event.preventDefault(); go('contacto')">
+      <em>0{{ links.length + 1 }}</em>{{ 'NAV.CTA_LANDING' | translate }}
+    </a>
+  } @else {
+    <a href="https://www.aichatbot.wearevectis.com">
+      <em>0{{ links.length + 1 }}</em>{{ 'NAV.AICHATBOT' | translate }}
+    </a>
+  }
 </div>

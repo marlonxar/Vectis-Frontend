@@ -21,7 +21,10 @@
     "FAQ": "FAQ",
     "AICHATBOT": "AI ChatBot",
     "SERVICES_PRODUCTS": "Services & Products",
-    "AICHATBOT_SUB": "An AI chatbot for your business, ready in minutes."
+    "AICHATBOT_SUB": "An AI chatbot for your business, ready in minutes.",
+    "WHAT": "What it does",
+    "OFFERS": "Offers",
+    "CTA_LANDING": "Book a free diagnostic"
   },
   "HERO": {
     "EYEBROW": "AUTOMATION GROUP",
@@ -1677,5 +1680,261 @@
     "S3_T": "It runs. You grow",
     "S3_D": "Guaranteed: 15+ hours a week saved, or you don't pay the setup fee.",
     "CTA": "Get your free audit"
+  },
+  "LANDING": {
+    "META_TITLE": "Vectis — Add doors, not desks",
+    "HERO": {
+      "EYEBROW": "For property managers with 150+ doors",
+      "TITLE_A": "Add doors,",
+      "TITLE_B": "not desks.",
+      "SUB_1": "The 2 a.m. calls, the chasing, the retyping. We take it off your team, so you get your ",
+      "SUB_TIME": "time back",
+      "SUB_2": " and grow without paying for ",
+      "SUB_HIRE": "another hire",
+      "SUB_3": ".",
+      "CTA": "Book your free diagnostic",
+      "NOTE": "Costs less than one hire* · Live in 14 days‡",
+      "SOFT": "Not ready to talk?",
+      "SOFT_LINK": "Get one idea a week by email →"
+    },
+    "DEMO": {
+      "LABEL": "Example: a 2 a.m. leak handled",
+      "CAP_1": "Example · 2:07 AM · Unit 4B",
+      "T1": "Water is coming through the kitchen ceiling!",
+      "D1": "Thanks, Maria. Please turn off the valve under the sink. A plumber is on the way.",
+      "T2": "Ok, done. Thank you!",
+      "CAP_2": "2:08 AM · In your AppFolio",
+      "WO": "Work order created",
+      "PRIORITY": "Priority",
+      "PRIORITY_V": "Emergency",
+      "PLUMBER": "Plumber",
+      "PLUMBER_V": "Booked",
+      "YOU": "You",
+      "YOU_V": "Still asleep"
+    },
+    "STATS": {
+      "S1_V": "24/7",
+      "S1_L": "Tenants answered",
+      "S2_V": "14 days",
+      "S2_L": "From diagnostic to live‡",
+      "S3_V": "0",
+      "S3_L": "New apps to learn",
+      "S4_V": "< 1 hire",
+      "S4_L": "Costs less than a coordinator*"
+    },
+    "PAINS": {
+      "EYEBROW": "Sound familiar?",
+      "TITLE": "Your team is busy. Your portfolio isn't growing.",
+      "I1": {
+        "T": "You're still the one texting \"plumber's coming at 2.\"",
+        "S": "Every handoff ends up back on you."
+      },
+      "I2": {
+        "T": "One repair, typed into five places.",
+        "S": "Calls, texts, tickets, vendors, owners."
+      },
+      "I3": {
+        "T": "Every new owner means another hire.",
+        "S": "So you say no to growth, or to your evenings."
+      },
+      "ANSWER_A": "We end all three.",
+      "ANSWER_B": "You get your time and money back."
+    },
+    "BACK": {
+      "EYEBROW": "What you get back",
+      "TITLE": "Your time. Your money.",
+      "TIME_K": "Time back",
+      "TIME_BIG": "Nights, weekends and the hours your team spends chasing.",
+      "TIME_1": "No more 2 a.m. calls",
+      "TIME_2": "No more retyping one repair five times",
+      "TIME_3": "Hours measured from your own call log, every month",
+      "MONEY_K": "Money back",
+      "MONEY_BIG": "More doors, the same payroll.",
+      "CMP_COORD": "Typical coordinator salary*",
+      "CMP_DD": "Door Desk",
+      "PER_YR": "/yr",
+      "MONEY_1": "About $14,400 a year less, with nights covered too*",
+      "MONEY_2": "30-day money-back guarantee†"
+    },
+    "JOBS": {
+      "EYEBROW": "What it does",
+      "TITLE": "Six jobs off your team's plate.",
+      "I1": {
+        "T": "Answers any hour",
+        "P": "You get your nights and weekends back."
+      },
+      "I2": {
+        "T": "Sorts emergencies",
+        "P": "Only emergencies go to your on-call person."
+      },
+      "I3": {
+        "T": "Opens the ticket",
+        "P": "No more retyping into AppFolio or Buildium."
+      },
+      "I4": {
+        "T": "Books the vendor",
+        "P": "No more chasing plumbers."
+      },
+      "I5": {
+        "T": "Updates the tenant",
+        "P": "Fewer \"any news?\" calls to your team."
+      },
+      "I6": {
+        "T": "Shows what you saved",
+        "P": "Hours and dollars, every month, from your own data."
+      }
+    },
+    "BUILT": {
+      "EYEBROW": "Not a template",
+      "TITLE": "Built for your firm. Not pulled off a shelf.",
+      "I1": {
+        "T": "Made to measure",
+        "P": "Shaped around how your team already works."
+      },
+      "I2": {
+        "T": "Scales with you",
+        "P": "More doors, same system. No starting over."
+      },
+      "I3": {
+        "T": "Adapts to change",
+        "P": "New tools or new rules? It changes with you."
+      }
+    },
+    "OFFERS": {
+      "EYEBROW": "Two ways to work with us",
+      "TITLE": "Pick the one that fits your firm.",
+      "INCLUDED": "Included",
+      "DD": {
+        "TAG": "One price · Live in 14 days‡",
+        "NAME": "Door Desk",
+        "FOR_A": "For firms with ",
+        "FOR_B": "150 to 400 doors",
+        "FOR_C": " whose week disappears into tenant calls and repairs.",
+        "PRICE": "$2,500",
+        "PRICE_NOTE": "/month, all in. No setup fee.",
+        "SAVE_COORD": "Typical coordinator*",
+        "SAVE_COORD_V": "~$44,400/yr",
+        "SAVE_DD": "Door Desk",
+        "SAVE_DD_V": "$30,000/yr",
+        "SAVE_KEEP": "You keep",
+        "SAVE_KEEP_V": "$14,400/yr",
+        "S1": "Time-Leak Diagnostic",
+        "S2": "Full setup in AppFolio or Buildium",
+        "S3": "24/7 tenant line and repair desk",
+        "S4": "We train your team on it",
+        "S5": "We keep it working, every month",
+        "S6": "Monthly support and hours-saved report",
+        "S7": "30-day money-back guarantee†",
+        "CTA": "Book your free diagnostic"
+      },
+      "CUSTOM": {
+        "TAG": "One price · Built for your firm",
+        "NAME": "Custom System",
+        "FOR_A": "For firms with ",
+        "FOR_B": "400+ doors",
+        "FOR_C": ", several offices, their own repair crews, or two property systems.",
+        "BIG": "One monthly price",
+        "BIG_NOTE": "set after your diagnostic, based on your doors, offices and software.",
+        "GOAL_K": "Our pricing goal",
+        "GOAL_V": "Below the cost of the hires it saves you",
+        "S1": "Blueprint of how your firm works",
+        "S2": "Leasing follow-up and late rent",
+        "S3": "Owner updates, reports and month-end",
+        "S4": "All your apps connected",
+        "S5": "We train your team on it",
+        "S6": "We keep it working, every month",
+        "S7": "Monthly support as you grow",
+        "CTA": "See if you qualify"
+      }
+    },
+    "FAQ": {
+      "EYEBROW": "FAQ",
+      "TITLE": "Questions owners ask.",
+      "I1": {
+        "Q": "Will my tenants hate talking to a machine?",
+        "A": "Emergencies are sent to your on-call person right away. Everything else gets handled in minutes, not the next morning."
+      },
+      "I2": {
+        "Q": "We already have an answering service.",
+        "A": "They take a message. We open the work order and book the vendor."
+      },
+      "I3": {
+        "Q": "Will tenants know they're talking to an automated assistant?",
+        "A": "Yes. Door Desk tells tenants it's an automated assistant, and they can ask for a person at any time."
+      },
+      "I4": {
+        "Q": "What happens to my team?",
+        "A": "They stop chasing and retyping, so they can handle more doors."
+      },
+      "I5": {
+        "Q": "How much work is it for us?",
+        "A": "Very little. We connect your software, load your vendors and train your team. After that we keep it working and support you every month."
+      }
+    },
+    "BOOK": {
+      "EYEBROW": "Time-Leak Diagnostic",
+      "TITLE": "Find out how many hours and dollars your team is losing.",
+      "LEAD": "One hour. You leave with your hours, what they cost you, and what you'd get back, in writing.",
+      "NAME": "Name",
+      "PHONE": "Phone",
+      "EMAIL": "Email",
+      "DOORS": "Doors you manage",
+      "STATE": "Where do you manage?",
+      "CHOOSE": "Choose one",
+      "DOORS_LT150": "Under 150",
+      "DOORS_150_200": "150 to 200",
+      "DOORS_201_400": "201 to 400",
+      "DOORS_GT400": "More than 400",
+      "OUTSIDE_USA": "Outside the USA",
+      "INSIDE_USA": "Inside the USA",
+      "CONSENT_A": "I agree that Vectis may call, text or email me about my diagnostic, including with automated tools. Consent isn't required to buy. Msg and data rates may apply; reply STOP to opt out. See our ",
+      "CONSENT_LINK": "Privacy Policy",
+      "CONSENT_B": ".",
+      "INVALID": "Please fill in every field with a valid name, phone and email.",
+      "NEXT": "Choose a time",
+      "PICK_DAY": "Pick a day",
+      "PICK_TIME": "Pick a time",
+      "LOADING": "Loading times…",
+      "TZ": "Times are shown in your time zone",
+      "PREV_MONTH": "Previous month",
+      "NEXT_MONTH": "Next month",
+      "BACK": "Back",
+      "CONFIRM": "Confirm my diagnostic",
+      "SENDING": "Booking…",
+      "ERROR": "We couldn't book that time. Please try another one or email contact@wearevectis.com.",
+      "EMAIL_DUP": "This email already has a diagnostic booked. Check your inbox for the details.",
+      "SUCCESS_T": "You're booked.",
+      "SUCCESS_P": "We've sent the details to your email. See you on {{date}}.",
+      "NO_TIMES": "No open times this month. Try the next one.",
+      "SLOTS_ERROR": "We couldn’t load the calendar. Please try again, or email contact@wearevectis.com and we’ll set a time with you."
+    },
+    "LATER": {
+      "EYEBROW": "Not ready to talk yet?",
+      "TITLE": "That's fine. Learn at your own pace.",
+      "EMAIL_K": "Get one email a week",
+      "EMAIL_T": "The Tuesday email",
+      "EMAIL_P": "One idea every Tuesday to give your team hours back.",
+      "EMAIL_LABEL": "Email",
+      "EMAIL_PH": "you@yourfirm.com",
+      "JOIN": "Join",
+      "FINE_A": "By joining you agree to get our weekly email. Unsubscribe any time. ",
+      "FINE_LINK": "Privacy Policy",
+      "FINE_B": ".",
+      "OK": "You're in. Watch for it on Tuesday.",
+      "INVALID": "Enter a valid email.",
+      "ERR": "Couldn't sign you up. Please try again.",
+      "NUM_K": "Ready when you are",
+      "NUM_T": "See your own numbers",
+      "NUM_P": "A free one-hour diagnostic. You leave with your hours and what they cost you, in writing.",
+      "NUM_CTA": "Book your free diagnostic"
+    },
+    "NOTES": {
+      "N1": "* Coordinator cost is an estimate of a full-time property coordinator's yearly pay in Florida. It doesn't include benefits, payroll taxes or hiring costs. Your savings depend on your firm, your team and your call volume.",
+      "N2_A": "† Money-back guarantee: if you're not satisfied within the first 30 days of Door Desk going live, ask for a refund of that month's fee. Full terms in your client agreement and on our ",
+      "N2_LINK": "Terms page",
+      "N2_B": ".",
+      "N3": "‡ 14 days from your signed agreement and access to your software. Example conversations are illustrations. AppFolio and Buildium are trademarks of their owners; Vectis is not affiliated with or endorsed by them.",
+      "MADE": "Built in Costa Rica for US property managers."
+    }
   }
 }

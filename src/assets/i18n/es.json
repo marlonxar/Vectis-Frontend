@@ -21,7 +21,10 @@
     "FAQ": "FAQ",
     "AICHATBOT": "AI ChatBot",
     "SERVICES_PRODUCTS": "Servicios & Productos",
-    "AICHATBOT_SUB": "Chatbot con IA para tu negocio, listo en minutos."
+    "AICHATBOT_SUB": "Chatbot con IA para tu negocio, listo en minutos.",
+    "WHAT": "Qué hace",
+    "OFFERS": "Planes",
+    "CTA_LANDING": "Diagnóstico gratis"
   },
   "HERO": {
     "EYEBROW": "AUTOMATION GROUP",
@@ -1677,5 +1680,261 @@
     "S3_T": "Funciona. Usted crece",
     "S3_D": "Garantizado: 15+ horas a la semana ahorradas, o no paga la instalación.",
     "CTA": "Diagnóstico gratis"
+  },
+  "LANDING": {
+    "META_TITLE": "Vectis — Más puertas, no más escritorios",
+    "HERO": {
+      "EYEBROW": "Para administradores de propiedades con 150+ puertas",
+      "TITLE_A": "Más puertas,",
+      "TITLE_B": "no más escritorios.",
+      "SUB_1": "Las llamadas de las 2 a.m., las persecuciones, la recaptura de datos. Se lo quitamos a su equipo, para que usted ",
+      "SUB_TIME": "recupere su tiempo",
+      "SUB_2": " y crezca sin pagar ",
+      "SUB_HIRE": "otra contratación",
+      "SUB_3": ".",
+      "CTA": "Agende su diagnóstico gratis",
+      "NOTE": "Cuesta menos que una contratación* · En marcha en 14 días‡",
+      "SOFT": "¿Todavía no quiere hablar?",
+      "SOFT_LINK": "Reciba una idea por semana por correo →"
+    },
+    "DEMO": {
+      "LABEL": "Ejemplo: una fuga a las 2 a.m., resuelta",
+      "CAP_1": "Ejemplo · 2:07 a.m. · Unidad 4B",
+      "T1": "¡Está entrando agua por el techo de la cocina!",
+      "D1": "Gracias, María. Por favor cierre la llave debajo del fregadero. Un fontanero va en camino.",
+      "T2": "Listo, ya la cerré. ¡Gracias!",
+      "CAP_2": "2:08 a.m. · En su AppFolio",
+      "WO": "Orden de trabajo creada",
+      "PRIORITY": "Prioridad",
+      "PRIORITY_V": "Emergencia",
+      "PLUMBER": "Fontanero",
+      "PLUMBER_V": "Agendado",
+      "YOU": "Usted",
+      "YOU_V": "Sigue dormido"
+    },
+    "STATS": {
+      "S1_V": "24/7",
+      "S1_L": "Inquilinos atendidos",
+      "S2_V": "14 días",
+      "S2_L": "Del diagnóstico a estar en marcha‡",
+      "S3_V": "0",
+      "S3_L": "Apps nuevas que aprender",
+      "S4_V": "< 1 contratación",
+      "S4_L": "Cuesta menos que un coordinador*"
+    },
+    "PAINS": {
+      "EYEBROW": "¿Le suena familiar?",
+      "TITLE": "Su equipo está ocupado. Su cartera no crece.",
+      "I1": {
+        "T": "Usted sigue siendo quien escribe \"el fontanero llega a las 2\".",
+        "S": "Cada traspaso termina de vuelta en usted."
+      },
+      "I2": {
+        "T": "Una reparación, escrita en cinco lugares.",
+        "S": "Llamadas, mensajes, tickets, proveedores, propietarios."
+      },
+      "I3": {
+        "T": "Cada propietario nuevo significa otra contratación.",
+        "S": "Así que le dice que no al crecimiento, o a sus noches."
+      },
+      "ANSWER_A": "Terminamos con los tres.",
+      "ANSWER_B": "Usted recupera su tiempo y su dinero."
+    },
+    "BACK": {
+      "EYEBROW": "Lo que recupera",
+      "TITLE": "Su tiempo. Su dinero.",
+      "TIME_K": "Tiempo de vuelta",
+      "TIME_BIG": "Noches, fines de semana y las horas que su equipo pasa persiguiendo.",
+      "TIME_1": "Se acabaron las llamadas de las 2 a.m.",
+      "TIME_2": "Se acabó escribir una reparación cinco veces",
+      "TIME_3": "Horas medidas con su propio registro de llamadas, cada mes",
+      "MONEY_K": "Dinero de vuelta",
+      "MONEY_BIG": "Más puertas, la misma planilla.",
+      "CMP_COORD": "Salario típico de un coordinador*",
+      "CMP_DD": "Door Desk",
+      "PER_YR": "/año",
+      "MONEY_1": "Unos $14,400 menos al año, y con las noches cubiertas*",
+      "MONEY_2": "Garantía de devolución de 30 días†"
+    },
+    "JOBS": {
+      "EYEBROW": "Qué hace",
+      "TITLE": "Seis tareas menos para su equipo.",
+      "I1": {
+        "T": "Responde a cualquier hora",
+        "P": "Usted recupera sus noches y fines de semana."
+      },
+      "I2": {
+        "T": "Clasifica emergencias",
+        "P": "Solo las emergencias llegan a su persona de guardia."
+      },
+      "I3": {
+        "T": "Abre el ticket",
+        "P": "Se acabó volver a escribir todo en AppFolio o Buildium."
+      },
+      "I4": {
+        "T": "Agenda al proveedor",
+        "P": "Se acabó perseguir fontaneros."
+      },
+      "I5": {
+        "T": "Mantiene al inquilino al tanto",
+        "P": "Menos llamadas de \"¿hay novedades?\" a su equipo."
+      },
+      "I6": {
+        "T": "Muestra lo que ahorró",
+        "P": "Horas y dólares, cada mes, con sus propios datos."
+      }
+    },
+    "BUILT": {
+      "EYEBROW": "No es una plantilla",
+      "TITLE": "Hecho para su empresa. No sacado de un estante.",
+      "I1": {
+        "T": "A la medida",
+        "P": "Se adapta a cómo ya trabaja su equipo."
+      },
+      "I2": {
+        "T": "Crece con usted",
+        "P": "Más puertas, el mismo sistema. Sin empezar de cero."
+      },
+      "I3": {
+        "T": "Se adapta al cambio",
+        "P": "¿Herramientas o reglas nuevas? Cambia con usted."
+      }
+    },
+    "OFFERS": {
+      "EYEBROW": "Dos formas de trabajar con nosotros",
+      "TITLE": "Elija la que le queda a su empresa.",
+      "INCLUDED": "Incluido",
+      "DD": {
+        "TAG": "Un solo precio · En marcha en 14 días‡",
+        "NAME": "Door Desk",
+        "FOR_A": "Para empresas con ",
+        "FOR_B": "150 a 400 puertas",
+        "FOR_C": " cuya semana se pierde en llamadas de inquilinos y reparaciones.",
+        "PRICE": "$2,500",
+        "PRICE_NOTE": "/mes, todo incluido. Sin costo de instalación.",
+        "SAVE_COORD": "Coordinador típico*",
+        "SAVE_COORD_V": "~$44,400/año",
+        "SAVE_DD": "Door Desk",
+        "SAVE_DD_V": "$30,000/año",
+        "SAVE_KEEP": "Usted ahorra",
+        "SAVE_KEEP_V": "$14,400/año",
+        "S1": "Diagnóstico de fugas de tiempo",
+        "S2": "Configuración completa en AppFolio o Buildium",
+        "S3": "Línea para inquilinos y mesa de reparaciones 24/7",
+        "S4": "Capacitamos a su equipo",
+        "S5": "Lo mantenemos funcionando, cada mes",
+        "S6": "Soporte mensual y reporte de horas ahorradas",
+        "S7": "Garantía de devolución de 30 días†",
+        "CTA": "Agende su diagnóstico gratis"
+      },
+      "CUSTOM": {
+        "TAG": "Un solo precio · Hecho para su empresa",
+        "NAME": "Sistema a medida",
+        "FOR_A": "Para empresas con ",
+        "FOR_B": "400+ puertas",
+        "FOR_C": ", varias oficinas, cuadrillas propias de reparación o dos sistemas de administración.",
+        "BIG": "Un precio mensual",
+        "BIG_NOTE": "definido después de su diagnóstico, según sus puertas, oficinas y software.",
+        "GOAL_K": "Nuestra meta de precio",
+        "GOAL_V": "Menos de lo que cuestan las contrataciones que le ahorra",
+        "S1": "Plano de cómo funciona su empresa",
+        "S2": "Seguimiento de arrendamientos y rentas atrasadas",
+        "S3": "Actualizaciones a propietarios, reportes y cierre de mes",
+        "S4": "Todas sus apps conectadas",
+        "S5": "Capacitamos a su equipo",
+        "S6": "Lo mantenemos funcionando, cada mes",
+        "S7": "Soporte mensual mientras crece",
+        "CTA": "Vea si califica"
+      }
+    },
+    "FAQ": {
+      "EYEBROW": "FAQ",
+      "TITLE": "Lo que preguntan los dueños.",
+      "I1": {
+        "Q": "¿Mis inquilinos van a odiar hablar con una máquina?",
+        "A": "Las emergencias se envían de inmediato a su persona de guardia. Todo lo demás se resuelve en minutos, no a la mañana siguiente."
+      },
+      "I2": {
+        "Q": "Ya tenemos un servicio de contestador.",
+        "A": "Ellos toman un mensaje. Nosotros abrimos la orden de trabajo y agendamos al proveedor."
+      },
+      "I3": {
+        "Q": "¿Los inquilinos sabrán que hablan con un asistente automatizado?",
+        "A": "Sí. Door Desk les dice a los inquilinos que es un asistente automatizado, y pueden pedir hablar con una persona en cualquier momento."
+      },
+      "I4": {
+        "Q": "¿Qué pasa con mi equipo?",
+        "A": "Dejan de perseguir y de volver a escribir datos, así pueden atender más puertas."
+      },
+      "I5": {
+        "Q": "¿Cuánto trabajo es para nosotros?",
+        "A": "Muy poco. Conectamos su software, cargamos sus proveedores y capacitamos a su equipo. Después lo mantenemos funcionando y le damos soporte cada mes."
+      }
+    },
+    "BOOK": {
+      "EYEBROW": "Diagnóstico de fugas de tiempo",
+      "TITLE": "Descubra cuántas horas y dólares está perdiendo su equipo.",
+      "LEAD": "Una hora. Sale con sus horas, lo que le cuestan y lo que recuperaría, por escrito.",
+      "NAME": "Nombre",
+      "PHONE": "Teléfono",
+      "EMAIL": "Correo",
+      "DOORS": "Puertas que administra",
+      "STATE": "¿Dónde administra?",
+      "CHOOSE": "Elija una opción",
+      "DOORS_LT150": "Menos de 150",
+      "DOORS_150_200": "150 a 200",
+      "DOORS_201_400": "201 a 400",
+      "DOORS_GT400": "Más de 400",
+      "OUTSIDE_USA": "Fuera de EE. UU.",
+      "INSIDE_USA": "Dentro de EE. UU.",
+      "CONSENT_A": "Acepto que Vectis me llame, me envíe mensajes de texto o correos sobre mi diagnóstico, incluso con herramientas automatizadas. El consentimiento no es requisito para comprar. Pueden aplicar tarifas de mensajes y datos; responda STOP para dejar de recibirlos. Vea nuestra ",
+      "CONSENT_LINK": "Política de Privacidad",
+      "CONSENT_B": ".",
+      "INVALID": "Complete todos los campos con un nombre, teléfono y correo válidos.",
+      "NEXT": "Elegir horario",
+      "PICK_DAY": "Elija un día",
+      "PICK_TIME": "Elija una hora",
+      "LOADING": "Cargando horarios…",
+      "TZ": "Los horarios se muestran en su zona horaria",
+      "PREV_MONTH": "Mes anterior",
+      "NEXT_MONTH": "Mes siguiente",
+      "BACK": "Atrás",
+      "CONFIRM": "Confirmar mi diagnóstico",
+      "SENDING": "Agendando…",
+      "ERROR": "No pudimos agendar ese horario. Pruebe con otro o escríbanos a contact@wearevectis.com.",
+      "EMAIL_DUP": "Este correo ya tiene un diagnóstico agendado. Revise su bandeja de entrada para ver los detalles.",
+      "SUCCESS_T": "Listo, quedó agendado.",
+      "SUCCESS_P": "Le enviamos los detalles a su correo. Nos vemos el {{date}}.",
+      "NO_TIMES": "No hay horarios disponibles este mes. Pruebe el siguiente.",
+      "SLOTS_ERROR": "No pudimos cargar el calendario. Intente de nuevo o escríbanos a contact@wearevectis.com y coordinamos un horario."
+    },
+    "LATER": {
+      "EYEBROW": "¿Todavía no quiere hablar?",
+      "TITLE": "Está bien. Aprenda a su ritmo.",
+      "EMAIL_K": "Un correo por semana",
+      "EMAIL_T": "El correo de los martes",
+      "EMAIL_P": "Una idea cada martes para devolverle horas a su equipo.",
+      "EMAIL_LABEL": "Correo",
+      "EMAIL_PH": "usted@suempresa.com",
+      "JOIN": "Unirme",
+      "FINE_A": "Al unirse acepta recibir nuestro correo semanal. Puede darse de baja cuando quiera. ",
+      "FINE_LINK": "Política de Privacidad",
+      "FINE_B": ".",
+      "OK": "Listo, ya está dentro. Búsquelo el martes.",
+      "INVALID": "Ingrese un correo válido.",
+      "ERR": "No pudimos suscribirle. Intente de nuevo.",
+      "NUM_K": "Cuando usted esté listo",
+      "NUM_T": "Vea sus propios números",
+      "NUM_P": "Un diagnóstico gratis de una hora. Sale con sus horas y lo que le cuestan, por escrito.",
+      "NUM_CTA": "Agende su diagnóstico gratis"
+    },
+    "NOTES": {
+      "N1": "* El costo del coordinador es un estimado del salario anual de un coordinador de propiedades a tiempo completo en Florida. No incluye beneficios, cargas sociales ni costos de contratación. Su ahorro depende de su empresa, su equipo y su volumen de llamadas.",
+      "N2_A": "† Garantía de devolución: si no está satisfecho en los primeros 30 días desde que Door Desk entra en marcha, pida el reembolso de la tarifa de ese mes. Términos completos en su contrato de cliente y en nuestra ",
+      "N2_LINK": "página de Términos",
+      "N2_B": ".",
+      "N3": "‡ 14 días desde su contrato firmado y el acceso a su software. Las conversaciones de ejemplo son ilustrativas. AppFolio y Buildium son marcas de sus dueños; Vectis no está afiliado ni respaldado por ellos.",
+      "MADE": "Hecho en Costa Rica para administradores de propiedades en EE. UU."
+    }
   }
 }
