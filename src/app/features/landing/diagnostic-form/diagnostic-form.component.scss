@@ -1,5 +1,26 @@
 :host { display: block; scroll-margin-top: calc(var(--nav-h) + 16px); }
 
+/* ---- step indicator ---- */
+.steps {
+  --p: .25; position: relative; list-style: none; margin: 0 0 22px; padding: 0 0 14px;
+  display: flex; gap: 24px; font-size: 14px; font-weight: 600; color: var(--text-2);
+}
+/* track + fill */
+.steps::before, .steps::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; border-radius: 3px; }
+.steps::before { right: 0; background: var(--line-dark); }
+.steps::after { width: 100%; transform-origin: left; transform: scaleX(var(--p)); background: linear-gradient(90deg, var(--gold-soft), var(--gold-bright)); transition: transform .6s cubic-bezier(.2,.8,.2,1), background .4s ease; }
+.steps.booked::after { background: #1F9D55; }
+.steps li { display: flex; align-items: center; gap: 9px; transition: color .3s ease; }
+.steps li.on { color: var(--ink); }
+.steps b { position: relative; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; border: 1.5px solid #CFCCC2; background: var(--paper); transition: background .3s ease, border-color .3s ease, color .3s ease; }
+.steps li.on b { border-color: var(--gold-ink); }
+.steps li.done b { background: var(--ink); border-color: var(--ink); color: var(--gold-bright); }
+.steps .n, .steps .tick { grid-area: 1 / 1; transition: opacity .25s ease, transform .35s cubic-bezier(.2,.8,.2,1); }
+.steps .tick { opacity: 0; transform: scale(.4); }
+.steps li.done .n { opacity: 0; transform: scale(.4); }
+.steps li.done .tick { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .steps::after, .steps li, .steps b, .steps .n, .steps .tick { transition: none; } }
+
 .form { display: grid; gap: 14px; }
 .form label { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
 .form input:not([type=checkbox]), .form select {

@@ -1807,6 +1807,7 @@
       "INCLUDED": "Incluido",
       "DD": {
         "TAG": "Un solo precio · En marcha en 14 días‡",
+        "BADGE": "En marcha en 14 días",
         "NAME": "Door Desk",
         "FOR_A": "Para empresas con ",
         "FOR_B": "150 a 400 puertas",
@@ -1876,6 +1877,9 @@
       "EYEBROW": "Diagnóstico de fugas de tiempo",
       "TITLE": "Descubra cuántas horas y dólares está perdiendo su equipo.",
       "LEAD": "Una hora. Sale con sus horas, lo que le cuestan y lo que recuperaría, por escrito.",
+      "STEPS": "Pasos de la reserva",
+      "STEP_1": "Sus datos",
+      "STEP_2": "Elija un horario",
       "NAME": "Nombre",
       "PHONE": "Teléfono",
       "EMAIL": "Correo",

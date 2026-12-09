@@ -8,6 +8,8 @@ import { RevealDirective } from '../../core/directives/reveal.directive';
 import { ScrollService } from '../../core/services/scroll.service';
 import { DiagnosticFormComponent } from './diagnostic-form/diagnostic-form.component';
 import { DoorDemoComponent } from './door-demo/door-demo.component';
+import { CountUpDirective } from './fx/count-up.directive';
+import { SpotlightDirective } from './fx/spotlight.directive';
 
 /**
  * Door Desk landing page (property managers, 150+ doors).
@@ -17,7 +19,7 @@ import { DoorDemoComponent } from './door-demo/door-demo.component';
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, TranslateModule, RevealDirective, DiagnosticFormComponent, DoorDemoComponent],
+  imports: [CommonModule, FormsModule, RouterLink, TranslateModule, RevealDirective, DiagnosticFormComponent, DoorDemoComponent, CountUpDirective, SpotlightDirective],
   templateUrl: './landing.component.html',
   styleUrl: './landing.component.scss',
 })

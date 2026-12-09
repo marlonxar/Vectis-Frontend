@@ -1807,6 +1807,7 @@
       "INCLUDED": "Included",
       "DD": {
         "TAG": "One price · Live in 14 days‡",
+        "BADGE": "Live in 14 days",
         "NAME": "Door Desk",
         "FOR_A": "For firms with ",
         "FOR_B": "150 to 400 doors",
@@ -1876,6 +1877,9 @@
       "EYEBROW": "Time-Leak Diagnostic",
       "TITLE": "Find out how many hours and dollars your team is losing.",
       "LEAD": "One hour. You leave with your hours, what they cost you, and what you'd get back, in writing.",
+      "STEPS": "Booking steps",
+      "STEP_1": "Your details",
+      "STEP_2": "Pick a time",
       "NAME": "Name",
       "PHONE": "Phone",
       "EMAIL": "Email",

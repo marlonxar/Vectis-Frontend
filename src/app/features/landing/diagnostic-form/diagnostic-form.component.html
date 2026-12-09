@@ -1,3 +1,16 @@
+<!-- 1 Your details → 2 Pick a time, with a progress bar under it -->
+<ol class="steps" [attr.aria-label]="'LANDING.BOOK.STEPS' | translate"
+    [style.--p]="booked() ? 1 : step() === 2 ? .75 : .25" [class.booked]="booked()">
+  <li [class.on]="true" [class.done]="step() === 2 || booked()" [attr.aria-current]="step() === 1 && !booked() ? 'step' : null">
+    <b><span class="n">1</span><svg class="tick" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b>
+    {{ 'LANDING.BOOK.STEP_1' | translate }}
+  </li>
+  <li [class.on]="step() === 2 || booked()" [class.done]="booked()" [attr.aria-current]="step() === 2 && !booked() ? 'step' : null">
+    <b><span class="n">2</span><svg class="tick" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b>
+    {{ 'LANDING.BOOK.STEP_2' | translate }}
+  </li>
+</ol>
+
 @if (booked()) {
   <div class="done" role="status">
     <span class="check" aria-hidden="true">✓</span>
