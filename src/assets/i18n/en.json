@@ -1699,6 +1699,7 @@
     },
     "DEMO": {
       "LABEL": "Example: a 2 a.m. leak handled",
+      "CONTACT": "Maria · Unit 4B",
       "CAP_1": "Example · 2:07 AM · Unit 4B",
       "T1": "Water is coming through the kitchen ceiling!",
       "D1": "Thanks, Maria. Please turn off the valve under the sink. A plumber is on the way.",

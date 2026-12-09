@@ -29,17 +29,7 @@ section { scroll-margin-top: var(--nav-h); }
 .soft { margin-top: 22px; font-size: 16px; color: var(--muted); }
 .soft a { color: var(--text-inv); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(231,171,46,.7); }
 
-.demo { display: grid; gap: 14px; }
-.cap { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
-.phone { background: var(--ink-card); border: 1px solid var(--line-light); border-radius: var(--radius-lg); padding: 18px; display: grid; gap: 10px; }
-.bub { max-width: 86%; border-radius: 18px; padding: 11px 15px; font-size: 16px; line-height: 1.4; }
-.bub.t { background: #2A2A2A; justify-self: start; border-bottom-left-radius: 4px; }
-.bub.d { background: var(--paper); color: var(--ink); justify-self: end; border-bottom-right-radius: 4px; }
-.wo { background: linear-gradient(160deg, rgba(231,171,46,.18), rgba(231,171,46,.04)); border: 1px solid rgba(231,171,46,.55); border-radius: var(--radius-lg); padding: 20px 22px; }
-.wo-h { color: var(--gold-bright); font-size: 22px; letter-spacing: -0.02em; margin-bottom: 12px; }
-.wo dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; font-size: 16px; }
-.wo dt { color: var(--muted); }
-.wo dd { margin: 0; font-weight: 600; }
+/* 2 a.m. demo: see door-demo/door-demo.component.scss */
 
 /* ---------- stats ---------- */
 .stats { padding-block: 44px; }

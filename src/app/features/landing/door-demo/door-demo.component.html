@@ -1,0 +1,71 @@
+<div class="demo" role="figure" [attr.aria-label]="'LANDING.DEMO.LABEL' | translate" [class.fading]="fading()">
+  <p class="cap"><span class="live" aria-hidden="true"></span>{{ 'LANDING.DEMO.CAP_1' | translate }}</p>
+
+  <div class="stage">
+    <!-- The phone: the tenant's text arrives, Door Desk answers -->
+    <div class="iphone">
+      <div class="screen">
+        <div class="status" aria-hidden="true">
+          <span class="clock">2:07</span>
+          <span class="island"></span>
+          <span class="sys">
+            <svg viewBox="0 0 18 12" width="17" height="11"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+            <span class="batt"><i></i></span>
+          </span>
+        </div>
+
+        <div class="thread-h">
+          <svg class="back" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          <span class="avatar" aria-hidden="true">M</span>
+          <span class="who">{{ 'LANDING.DEMO.CONTACT' | translate }}</span>
+        </div>
+
+        <div class="msgs">
+          <div class="bub t" [attr.data-state]="bubble(0)">
+            <span class="txt">{{ 'LANDING.DEMO.T1' | translate }}</span>
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <div class="bub d" [attr.data-state]="bubble(1)">
+            <span class="txt">{{ 'LANDING.DEMO.D1' | translate }}</span>
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <div class="bub t" [attr.data-state]="bubble(2)">
+            <span class="txt">{{ 'LANDING.DEMO.T2' | translate }}</span>
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+        </div>
+
+        <div class="compose" aria-hidden="true"><span></span><i></i></div>
+        <span class="home-bar" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <!-- The other app: the work order lands in the property-management software -->
+    <div class="app" [class.on]="step() >= 7" [class.done]="step() >= 8">
+      <div class="app-bar">
+        <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="app-title">{{ 'LANDING.DEMO.CAP_2' | translate }}</span>
+      </div>
+      <div class="app-body">
+        <p class="wo-h">
+          <span class="wo-ico" aria-hidden="true">
+            <span class="spin"></span>
+            <svg class="check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </span>
+          {{ 'LANDING.DEMO.WO' | translate }}
+        </p>
+        <dl>
+          <div class="row" [class.on]="step() >= 9">
+            <dt>{{ 'LANDING.DEMO.PRIORITY' | translate }}</dt><dd><span class="pill">{{ 'LANDING.DEMO.PRIORITY_V' | translate }}</span></dd>
+          </div>
+          <div class="row" [class.on]="step() >= 10">
+            <dt>{{ 'LANDING.DEMO.PLUMBER' | translate }}</dt><dd>{{ 'LANDING.DEMO.PLUMBER_V' | translate }}</dd>
+          </div>
+          <div class="row" [class.on]="step() >= 11">
+            <dt>{{ 'LANDING.DEMO.YOU' | translate }}</dt><dd class="asleep">{{ 'LANDING.DEMO.YOU_V' | translate }} <span class="zz" aria-hidden="true">z<i>z</i><i>z</i></span></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>

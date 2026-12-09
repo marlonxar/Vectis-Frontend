@@ -16,23 +16,7 @@
         <p class="soft">{{ 'LANDING.HERO.SOFT' | translate }} <a href="#later" (click)="$event.preventDefault(); go('later')">{{ 'LANDING.HERO.SOFT_LINK' | translate }}</a></p>
       </div>
 
-      <div class="demo" role="figure" [attr.aria-label]="'LANDING.DEMO.LABEL' | translate" appReveal [revealDelay]="120">
-        <p class="cap">{{ 'LANDING.DEMO.CAP_1' | translate }}</p>
-        <div class="phone">
-          <div class="bub t">{{ 'LANDING.DEMO.T1' | translate }}</div>
-          <div class="bub d">{{ 'LANDING.DEMO.D1' | translate }}</div>
-          <div class="bub t">{{ 'LANDING.DEMO.T2' | translate }}</div>
-        </div>
-        <p class="cap">{{ 'LANDING.DEMO.CAP_2' | translate }}</p>
-        <div class="wo">
-          <h2 class="wo-h">{{ 'LANDING.DEMO.WO' | translate }}</h2>
-          <dl>
-            <dt>{{ 'LANDING.DEMO.PRIORITY' | translate }}</dt><dd>{{ 'LANDING.DEMO.PRIORITY_V' | translate }}</dd>
-            <dt>{{ 'LANDING.DEMO.PLUMBER' | translate }}</dt><dd>{{ 'LANDING.DEMO.PLUMBER_V' | translate }}</dd>
-            <dt>{{ 'LANDING.DEMO.YOU' | translate }}</dt><dd class="gold">{{ 'LANDING.DEMO.YOU_V' | translate }}</dd>
-          </dl>
-        </div>
-      </div>
+      <app-door-demo appReveal [revealDelay]="120"></app-door-demo>
     </div>
   </section>
 
